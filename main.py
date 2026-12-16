@@ -7,10 +7,10 @@ from pydantic import BaseModel
 
 app = Flask(__name__)
 
-# --- V? TRÍ ADD API KEY ---
+# API KEY
 DEFAULT_API_KEY = os.environ.get(
     "GEMINI_API_KEY",
-    "AQ.Ab8RN6KIzSvxS2BzXzHiDRVubWsOkh_fsgap5y8hBvCAPLMyDw",
+    "AQ.Ab8RN6IJd5vnaQCZwWbjDMiGHIRG6fmiNlh--495GR9gAFdfsg",
 )
 
 
@@ -31,7 +31,7 @@ HTML = """
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game 15 Câu H?i AI</title>
+  <title>Game 15 Cau Hoi AI</title>
   <style>
     body { font-family: Arial, sans-serif; max-width: 700px; margin: 36px auto; background: #111827; color: #f3f4f6; padding: 20px; }
     .box { background: #1f2937; padding: 20px; border-radius: 10px; }
@@ -46,36 +46,36 @@ HTML = """
 </head>
 <body>
   <div class="box">
-    <h2>?? Game 15 Câu H?i & AI Ch?m Bài</h2>
+    <h2>Game 15 Cau Hoi & AI Cham Bai</h2>
 
     <div id="setup">
       <label>Gemini API Key:</label>
-      <input id="apiKey" type="password" value="__DEFAULT_KEY__" placeholder="Nh?p API Key..." />
-      <label>Ch? d?:</label>
-      <input id="topic" type="text" value="Ki?n th?c t?ng h?p" />
-      <button id="startBtn" onclick="startGame()">B?t d?u (15 câu)</button>
+      <input id="apiKey" type="password" value="__DEFAULT_KEY__" placeholder="Nhap API Key..." />
+      <label>Chu de:</label>
+      <input id="topic" type="text" value="Kien thuc tong hop" />
+      <button id="startBtn" onclick="startGame()">Bat dau (15 cau)</button>
       <p id="setupErr" class="err"></p>
     </div>
 
     <div id="play" class="hidden">
-      <p><b id="qTitle"></b> — <span id="scoreInfo">T?ng di?m: 0</span></p>
+      <p><b id="qTitle"></b> â€” <span id="scoreInfo">Tong diem: 0</span></p>
       <p id="qText" style="font-size: 18px;"></p>
-      <textarea id="ansInput" rows="3" placeholder="Nh?p câu tr? l?i..."></textarea>
-      <button id="sendBtn" onclick="grade()">N?p bài</button>
+      <textarea id="ansInput" rows="3" placeholder="Nhap cau tra loi..."></textarea>
+      <button id="sendBtn" onclick="grade()">Nop bai</button>
       <p id="playErr" class="err"></p>
 
       <div id="resultBox" class="card hidden">
         <p><b id="scoreBadge"></b></p>
-        <p><b>Nh?n xét:</b> <span id="fbText"></span></p>
-        <p><b>S?a / Ðáp án chu?n:</b> <span id="corrText"></span></p>
-        <button onclick="nextQ()">Câu ti?p theo</button>
+        <p><b>Nhan xet:</b> <span id="fbText"></span></p>
+        <p><b>Sua / Dap an chuan:</b> <span id="corrText"></span></p>
+        <button onclick="nextQ()">Cau tiep theo</button>
       </div>
     </div>
 
     <div id="end" class="hidden">
-      <h3>?? Hoàn thành 15 câu!</h3>
+      <h3>Hoan thanh 15 cau!</h3>
       <p id="finalScore" style="font-size: 20px;"></p>
-      <button onclick="location.reload()">Choi l?i</button>
+      <button onclick="location.reload()">Choi lai</button>
     </div>
   </div>
 
@@ -91,10 +91,10 @@ async function startGame() {
   const btn = document.getElementById("startBtn");
   errEl.innerText = "";
   const api_key = getKey();
-  const topic = document.getElementById("topic").value.trim() || "Ki?n th?c t?ng h?p";
+  const topic = document.getElementById("topic").value.trim() || "Kien thuc tong hop";
 
   btn.disabled = true;
-  btn.innerText = "Ðang t?o câu h?i...";
+  btn.innerText = "Dang tao cau hoi...";
   try {
     const r = await fetch("/generate", {
       method: "POST",
@@ -102,10 +102,10 @@ async function startGame() {
       body: JSON.stringify({api_key, topic})
     });
     const d = await r.json();
-    if (!r.ok) throw new Error(d.error || "L?i t?o câu h?i");
+    if (!r.ok) throw new Error(d.error || "Loi tao cau hoi");
 
     qs = (d.questions || []).slice(0, 15);
-    if (!qs.length) throw new Error("Không nh?n du?c danh sách câu h?i");
+    if (!qs.length) throw new Error("Khong nhan duoc danh sach cau hoi");
 
     idx = 0;
     total = 0;
@@ -116,14 +116,14 @@ async function startGame() {
     errEl.innerText = e.message;
   } finally {
     btn.disabled = false;
-    btn.innerText = "B?t d?u (15 câu)";
+    btn.innerText = "Bat dau (15 cau)";
   }
 }
 
 function showQ() {
   document.getElementById("playErr").innerText = "";
-  document.getElementById("qTitle").innerText = `Câu ${idx + 1}/${qs.length}`;
-  document.getElementById("scoreInfo").innerText = `T?ng di?m: ${total}`;
+  document.getElementById("qTitle").innerText = `Cau ${idx + 1}/${qs.length}`;
+  document.getElementById("scoreInfo").innerText = `Tong diem: ${total}`;
   document.getElementById("qText").innerText = qs[idx];
   document.getElementById("ansInput").value = "";
   document.getElementById("resultBox").classList.add("hidden");
@@ -136,12 +136,12 @@ async function grade() {
   errEl.innerText = "";
   const user_answer = document.getElementById("ansInput").value.trim();
   if (!user_answer) {
-    errEl.innerText = "Vui lòng nh?p câu tr? l?i tru?c khi n?p.";
+    errEl.innerText = "Vui long nhap cau tra loi truoc khi nop.";
     return;
   }
 
   btn.disabled = true;
-  btn.innerText = "AI dang ch?m...";
+  btn.innerText = "AI dang cham...";
   try {
     const r = await fetch("/grade", {
       method: "POST",
@@ -149,12 +149,12 @@ async function grade() {
       body: JSON.stringify({api_key: getKey(), question: qs[idx], user_answer})
     });
     const d = await r.json();
-    if (!r.ok) throw new Error(d.error || "L?i ch?m di?m");
+    if (!r.ok) throw new Error(d.error || "Loi cham diem");
 
     const sc = Number(d.score) || 0;
     total += sc;
-    document.getElementById("scoreInfo").innerText = `T?ng di?m: ${total}`;
-    document.getElementById("scoreBadge").innerText = `${sc}/10 di?m (${d.is_correct ? "Ð?t" : "Chua d?t"})`;
+    document.getElementById("scoreInfo").innerText = `Tong diem: ${total}`;
+    document.getElementById("scoreBadge").innerText = `${sc}/10 diem (${d.is_correct ? "Dat" : "Chua dat"})`;
     document.getElementById("fbText").innerText = d.feedback || "";
     document.getElementById("corrText").innerText = d.corrected_answer || "";
     document.getElementById("resultBox").classList.remove("hidden");
@@ -162,7 +162,7 @@ async function grade() {
     errEl.innerText = e.message;
   } finally {
     btn.disabled = false;
-    btn.innerText = "N?p bài";
+    btn.innerText = "Nop bai";
   }
 }
 
@@ -173,7 +173,7 @@ function nextQ() {
   } else {
     document.getElementById("play").classList.add("hidden");
     document.getElementById("end").classList.remove("hidden");
-    document.getElementById("finalScore").innerText = `T?ng di?m: ${total} / ${qs.length * 10}`;
+    document.getElementById("finalScore").innerText = `Tong diem: ${total} / ${qs.length * 10}`;
   }
 }
 </script>
@@ -185,7 +185,7 @@ function nextQ() {
 def build_client(user_key: str | None) -> genai.Client:
     key = (user_key or "").strip() or DEFAULT_API_KEY.strip()
     if not key:
-        raise ValueError("Thi?u Gemini API Key.")
+        raise ValueError("Thieu Gemini API Key.")
     return genai.Client(api_key=key)
 
 
@@ -198,12 +198,12 @@ def home():
 @app.post("/generate")
 def gen():
     data = request.get_json(silent=True) or {}
-    topic = (data.get("topic") or "Ki?n th?c t?ng h?p").strip()
+    topic = (data.get("topic") or "Kien thuc tong hop").strip()
     try:
         client = build_client(data.get("api_key"))
         res = client.models.generate_content(
             model="gemini-2.5-flash",
-            contents=f"T?o chính xác 15 câu h?i t? lu?n ng?n ti?ng Vi?t v? ch? d?: {topic}",
+            contents=f"Tao chinh xac 15 cau hoi tu luan ngan tieng Viet ve chu de: {topic}",
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
                 response_schema=QuestionList,
@@ -222,12 +222,12 @@ def grd():
     question = (data.get("question") or "").strip()
     user_answer = (data.get("user_answer") or "").strip()
     if not question or not user_answer:
-        return jsonify({"error": "Thi?u câu h?i ho?c câu tr? l?i."}), 400
+        return jsonify({"error": "Thieu cau hoi hoac cau tra loi."}), 400
     try:
         client = build_client(data.get("api_key"))
         prompt = (
-            f"Ch?m di?m (0-10), nh?n xét l?i và dua dáp án chu?n b?ng ti?ng Vi?t.\n"
-            f"Câu h?i: {question}\nTr? l?i: {user_answer}"
+            f"Cham diem (0-10), nhan xet loi va dua dap an chuan bang tieng Viet.\n"
+            f"Cau hoi: {question}\nTra loi: {user_answer}"
         )
         res = client.models.generate_content(
             model="gemini-2.5-flash",
